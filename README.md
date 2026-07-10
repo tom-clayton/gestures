@@ -2,15 +2,25 @@
 
 A Zephyr gesture recognition library. Connects to an lsm6ds3tr accelerometer to recognise gestures.
 
-## Instalation
+## Installation
 
-The repo must be cloned with submodules.
+The following .c files must be included in the CMakeLists.txt:
 
-```console
-git clone --recursive https://github.com/tom-clayton/zephyr-gestures.git
+ - gestures.c
+ - lsm6ds3tr.c
+
+As well as the following library's include folders:
+
+ - zephyr-gestures
+ - lsm6dstr
+ - i2c-wrapper
+
+The following config flag must be set in the proj.conf file:
+
+```conf
+CONFIG_I2C=y
 ```
 
-Include the c files and include directories from the repo, from the lsm6ds3tr directory and from the lsm6ds3tr's i2c-wrapper directory in the CMakeLists.txt.
 
 ## Usage
 
@@ -44,7 +54,3 @@ void gesture_select_mode(gesture_mode new_mode);
 
 The i2c bus that the accelerometer is on is not checked at startup, this must be done independently.
 
-## Todo:
-
-Add lsm6ds3tr library as a submodule.<br>
-Support for other accelerometers.<br>
